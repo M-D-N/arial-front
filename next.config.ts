@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  sassOptions: {
+    quietDeps: true, // 🔕 глушит deprecated warning’и из SCSS libs (HTML5UP)
+  },
 };
 
 export default nextConfig;
