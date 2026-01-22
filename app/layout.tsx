@@ -3,7 +3,7 @@ import "./globals.scss";
 import "./styles/main.scss";
 
 export const metadata: Metadata = {
-  title: "Aerial by HTML5 UP",
+  title: "Digital-разработка: iCORP",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

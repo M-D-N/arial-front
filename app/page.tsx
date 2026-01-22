@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 
 export default function HomePage() {
   useEffect(() => {
@@ -37,27 +38,42 @@ export default function HomePage() {
           <nav>
             <ul>
               <li>
-                <a href="#" className="icon brands fa-twitter">
+                <a href="#" className="icon">
+                  <div className="icon__box">
+                    <Image width={25} height={25} src="/assets/twitter.png" alt="Twitter" />
+                  </div>
                   <span className="label">Twitter</span>
                 </a>
               </li>
               <li>
-                <a href="#" className="icon brands fa-facebook-f">
+                <a href="#" className="icon">
+                  <div className="icon__box">
+                    <Image width={25} height={25} src="/assets/facebook.png" alt="Facebook" />
+                  </div>
                   <span className="label">Facebook</span>
                 </a>
               </li>
               <li>
-                <a href="#" className="icon brands fa-dribbble">
-                  <span className="label">Dribbble</span>
+                <a href="#" className="icon">
+                  <div className="icon__box">
+                    <Image width={25} height={25} src="/assets/instagram.png" alt="Instagram" />
+                  </div>
+                  <span className="label">Instagram</span>
                 </a>
               </li>
               <li>
-                <a href="#" className="icon brands fa-github">
+                <a href="#" className="icon">
+                  <div className="icon__box">
+                    <Image width={25} height={25} src="/assets/github.png" alt="GitHub" />
+                  </div>
                   <span className="label">Github</span>
                 </a>
               </li>
               <li>
-                <a href="#" className="icon solid fa-envelope">
+                <a href="#" className="icon">
+                  <div className="icon__box">
+                    <Image width={25} height={25} src="/assets/email.png" alt="Email" />
+                  </div>
                   <span className="label">Email</span>
                 </a>
               </li>
