@@ -1,9 +1,16 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
-  sassOptions: {
-    quietDeps: true, // 🔕 глушит deprecated warning’и из SCSS libs (HTML5UP)
+// next.config.js
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "1337",
+        pathname: "/uploads/**",
+      },
+    ],
   },
 };
 
-export default nextConfig;
+module.exports = nextConfig;

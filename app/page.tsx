@@ -1,9 +1,23 @@
+// app/page.tsx
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { getRedaktorStraniczyPage } from "@/lib/strapiApi";
+
+type PageState = {
+  title: string;
+  subtitleHtml: string;
+  socials: { url: string; imageUrl: string | null; title?: string }[];
+};
 
 export default function HomePage() {
+  const [data, setData] = useState<PageState>({
+    title: "",
+    subtitleHtml: "",
+    socials: [],
+  });
+
   useEffect(() => {
     document.body.classList.remove("is-preload");
 
@@ -22,6 +36,23 @@ export default function HomePage() {
     };
   }, []);
 
+  useEffect(() => {
+    let alive = true;
+
+    (async () => {
+      try {
+        const res = await getRedaktorStraniczyPage();
+        if (alive) setData(res);
+      } catch (e) {
+        console.error("Failed to load Strapi page data:", e);
+      }
+    })();
+
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   return (
     <div id="wrapper">
       <div id="bg"></div>
@@ -29,61 +60,46 @@ export default function HomePage() {
 
       <div id="main">
         <header id="header">
-          <h1>Adam Jensen</h1>
-          <p>
-            Security Chief &nbsp;&bull;&nbsp; Cyborg &nbsp;&bull;&nbsp; Never
-            asked for this
-          </p>
+          <h1>{data.title || "—"}</h1>
+
+          {/* Subtitle у тебя HTML с &nbsp; и буллитами */}
+          <p dangerouslySetInnerHTML={{ __html: data.subtitleHtml || "" }} />
 
           <nav>
             <ul>
-              <li>
-                <a href="#" className="icon">
-                  <div className="icon__box">
-                    <Image width={25} height={25} src="/assets/twitter.png" alt="Twitter" />
-                  </div>
-                  <span className="label">Twitter</span>
-                </a>
-              </li>
-              <li>
-                <a href="#" className="icon">
-                  <div className="icon__box">
-                    <Image width={25} height={25} src="/assets/facebook.png" alt="Facebook" />
-                  </div>
-                  <span className="label">Facebook</span>
-                </a>
-              </li>
-              <li>
-                <a href="#" className="icon">
-                  <div className="icon__box">
-                    <Image width={25} height={25} src="/assets/instagram.png" alt="Instagram" />
-                  </div>
-                  <span className="label">Instagram</span>
-                </a>
-              </li>
-              <li>
-                <a href="#" className="icon">
-                  <div className="icon__box">
-                    <Image width={25} height={25} src="/assets/github.png" alt="GitHub" />
-                  </div>
-                  <span className="label">Github</span>
-                </a>
-              </li>
-              <li>
-                <a href="#" className="icon">
-                  <div className="icon__box">
-                    <Image width={25} height={25} src="/assets/email.png" alt="Email" />
-                  </div>
-                  <span className="label">Email</span>
-                </a>
-              </li>
+              {data.socials.map((s, idx) => (
+                <li key={`${s.url}-${idx}`}>
+                  <a
+                    href={s.url}
+                    className="icon"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <div className="icon__box">
+                      {s.imageUrl ? (
+                        <Image
+                          width={25}
+                          height={25}
+                          src={s.imageUrl}
+                          alt={s.title ?? "social"}
+                          unoptimized
+                        />
+                      ) : null}
+                    </div>
+
+                    {/* label можно сделать красивее: либо title, либо домен */}
+                    <span className="label">{s.title ?? "Link"}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
         </header>
 
         <footer id="footer">
           <span className="copyright">
-            &copy; {new Date().getFullYear()} Digital-разработка: <a href="https://icorp.uz">iCORP</a>
+            &copy; {new Date().getFullYear()} Digital-разработка:{" "}
+            <a href="https://icorp.uz">iCORP</a>
           </span>
         </footer>
       </div>
